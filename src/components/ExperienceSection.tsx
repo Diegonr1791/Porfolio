@@ -100,6 +100,13 @@ const EARLIER_JOBS = [
   },
 ]
 
+const AI_LEARNING = [
+  'Integración de LLMs en aplicaciones a través de APIs de IA, con prompt engineering y salidas estructuradas (JSON con esquema fijo).',
+  'RAG (Retrieval-Augmented Generation), para que un modelo responda a partir de documentos propios.',
+  'Agentes e IA agéntica: modelos que usan herramientas y resuelven tareas en varios pasos.',
+  'Desarrollo asistido por IA con Claude Code: augmented coding y vibe coding.',
+]
+
 const ROW = 'grid gap-6 border-t border-ink-line py-10 lg:grid-cols-[15rem_1fr] lg:gap-12'
 
 function ExperienceSection() {
@@ -108,6 +115,28 @@ function ExperienceSection() {
       <h2 className="section-title">Experiencia</h2>
 
       <div className="mt-10">
+        <article className={ROW}>
+          <div>
+            <h3 className="font-sans text-3xl font-bold text-paper">Formación en IA</h3>
+            <p className="mt-1 text-paper-faint">Autodidacta y con cursos</p>
+          </div>
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h4 className="text-2xl font-bold text-paper">AI Engineering</h4>
+              <p className="text-sm text-paper-faint">Presente</p>
+            </div>
+            <p className="mt-3 max-w-2xl leading-relaxed text-paper-dim">
+              En paralelo a mi trabajo, me formo por mi cuenta y con cursos, y aplico lo que
+              aprendo en mis proyectos personales.
+            </p>
+            <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 leading-relaxed text-paper-dim marker:text-paper-faint">
+              {AI_LEARNING.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+
         {JOBS.map((job) => (
           <article key={job.company} className={ROW}>
             <div>
