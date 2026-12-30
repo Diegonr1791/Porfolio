@@ -64,11 +64,12 @@ function Hero() {
           src="/proyectos/phr-revision.webp"
           width={1440}
           height={900}
-          alt="Pantalla de PHR: el informe de laboratorio original a la izquierda y, a la derecha, los valores que leyó la IA con los datos dudosos marcados."
+          alt="Pantalla de PHR: el informe de laboratorio original a la izquierda y, a la derecha, los valores extraídos y estructurados, con los datos dudosos marcados."
           className="h-auto w-full"
         />
         <figcaption className="mt-3 text-sm text-paper-faint">
-          PHR, uno de mis proyectos: la IA lee un análisis y la persona lo revisa. Datos inventados.
+          PHR, uno de mis proyectos: un pipeline de IA extrae los datos de un informe de laboratorio, los
+          normaliza, los valida y devuelve resultados estructurados para revisar. Datos inventados.
         </figcaption>
       </figure>
     </section>

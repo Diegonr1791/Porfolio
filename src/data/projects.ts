@@ -22,9 +22,10 @@ export const PERSONAL_PROJECTS: Project[] = [
   {
     id: 'phr',
     title: 'PHR, historia clínica personal',
-    summary: 'Guarda análisis de laboratorio y medicación, y lee los informes con IA.',
+    summary:
+      'Convierte informes de laboratorio en datos estructurados con un pipeline de IA, y muestra cómo evolucionan junto con la medicación.',
     description:
-      'Una aplicación para ver cómo cambian los análisis y la medicación con el tiempo. La IA lee los informes, pero nada queda guardado como definitivo hasta que la persona lo revisa.',
+      'Cada laboratorio entrega sus resultados con un formato distinto, en PDF o en foto. PHR los procesa de punta a punta: un modelo multimodal extrae los datos, el backend los normaliza y los valida, y la salida son resultados comparables entre sí, listos para revisar y graficar. Nada queda como definitivo hasta que la persona lo confirma.',
     imageColumns: 'lg:grid-cols-[1.6fr_2.118fr]',
     thumbnail: '/proyectos/phr-evolucion.webp',
     highlights: ['Python', 'Gemini', 'React'],
@@ -33,8 +34,8 @@ export const PERSONAL_PROJECTS: Project[] = [
         src: '/proyectos/phr-revision.webp',
         width: 1440,
         height: 900,
-        alt: 'Pantalla de revisión de PHR: el PDF original a la izquierda y, a la derecha, los valores leídos con los datos dudosos marcados.',
-        caption: 'Revisión de lo que leyó la IA, al lado del original. Datos inventados.',
+        alt: 'Pantalla de revisión de PHR: el PDF original a la izquierda y, a la derecha, los valores ya estructurados, con los datos dudosos marcados.',
+        caption: 'La salida del pipeline, lista para revisar al lado del original. Datos inventados.',
       },
       {
         src: '/proyectos/phr-evolucion.webp',
@@ -47,16 +48,20 @@ export const PERSONAL_PROJECTS: Project[] = [
     ordered: true,
     points: [
       {
-        title: 'Lee',
-        text: 'Gemini transcribe el informe, en PDF o foto, a un JSON de esquema fijo.',
+        title: 'Extrae',
+        text: 'Gemini procesa el PDF o la foto, separa cada resultado en nombre, valor, unidad y referencia, y devuelve un JSON validado contra un esquema fijo.',
       },
       {
-        title: 'Controla',
-        text: 'Código común, con tests, interpreta los valores, los compara con el PDF y marca lo dudoso.',
+        title: 'Transforma',
+        text: 'El backend convierte los textos en números, normaliza unidades y rangos, y asocia cada análisis con un catálogo propio.',
       },
       {
-        title: 'Confirma',
-        text: 'La persona revisa contra el original. Solo lo confirmado llega a los gráficos.',
+        title: 'Valida',
+        text: 'Contrasta los valores con el texto del PDF y marca faltantes, duplicados, unidades inusuales y números ambiguos.',
+      },
+      {
+        title: 'Devuelve',
+        text: 'Entrega los resultados para revisar junto al original. Lo que la persona confirma pasa a los gráficos de evolución.',
       },
     ],
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'Gemini', 'React 19', 'TypeScript', 'Tailwind CSS'],

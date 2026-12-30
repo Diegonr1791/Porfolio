@@ -57,7 +57,11 @@ function ProjectAccordion({ project }: { project: Project }) {
           ))}
         </div>
 
-        <PointList className="mt-10 grid gap-8 sm:grid-cols-3">
+        <PointList
+          className={`mt-10 grid gap-8 ${
+            project.points.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'
+          }`}
+        >
           {project.points.map((point, i) => (
             <li key={point.title}>
               <h4 className="text-xl font-bold text-paper">
